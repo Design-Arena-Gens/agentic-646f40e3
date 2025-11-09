@@ -1,0 +1,516 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: min(92vw, 680px);
+  aspect-ratio: 16 / 9;
+  border-radius: 32px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 25%, #86efac 100%);
+  box-shadow: 0 30px 60px rgba(15, 118, 110, 0.25);
+  border: 8px solid rgba(255, 255, 255, 0.6);
+  isolation: isolate;
+}
+
+.sky-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.6), transparent 45%),
+    radial-gradient(circle at 75% 10%, rgba(255, 255, 255, 0.4), transparent 50%);
+  z-index: 1;
+  animation: cloudsDrift 24s linear infinite;
+}
+
+.sun {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a 0%, #f97316 65%);
+  box-shadow: 0 0 80px rgba(252, 211, 77, 0.6);
+  z-index: 2;
+  animation: sunPulse 8s ease-in-out infinite;
+}
+
+.mountain {
+  position: absolute;
+  bottom: 32%;
+  width: 55%;
+  height: 38%;
+  background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 90%);
+  clip-path: polygon(50% 0%, 100% 80%, 0% 80%);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.mountain--left {
+  left: -5%;
+  transform: scaleX(1.1);
+}
+
+.mountain--right {
+  right: -5%;
+  transform: scaleX(1.2);
+}
+
+.stadium {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  width: 110%;
+  transform: translateX(-50%);
+  height: 22%;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.95));
+  border-top-left-radius: 60% 70%;
+  border-top-right-radius: 60% 70%;
+  z-index: 3;
+  overflow: hidden;
+  border: 4px solid rgba(148, 163, 184, 0.3);
+}
+
+.crowd {
+  position: absolute;
+  top: 10%;
+  width: 45%;
+  height: 60%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.crowd span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.75);
+  animation: crowdWave 4s ease-in-out infinite;
+}
+
+.crowd span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.crowd span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.crowd--left {
+  left: 12%;
+}
+
+.crowd--right {
+  right: 12%;
+}
+
+.flag {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 52px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.4);
+  animation: flagFloat 3.5s ease-in-out infinite;
+}
+
+.flag__blue {
+  width: 68px;
+  height: 44px;
+  border-radius: 6px;
+  background: #1d4ed8;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flag__map {
+  width: 22px;
+  height: 18px;
+  background: #facc15;
+  border-radius: 40% 45% 30% 35%;
+  transform: rotate(-6deg);
+  box-shadow: 0 -10px 0 -8px #facc15, 12px -4px 0 -12px #facc15, -12px -2px 0 -12px #facc15;
+}
+
+.pitch {
+  position: absolute;
+  inset: auto 8% 6%;
+  height: 45%;
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 60%, #16a34a 100%);
+  border-radius: 28px;
+  border: 6px solid rgba(255, 255, 255, 0.6);
+  z-index: 4;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.2), inset 0 0 30px rgba(4, 120, 87, 0.4);
+}
+
+.pitch__line {
+  position: absolute;
+  top: 50%;
+  width: 16%;
+  height: 60%;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  transform: translateY(-50%);
+}
+
+.pitch__line--left {
+  left: 6%;
+}
+
+.pitch__line--right {
+  right: 6%;
+}
+
+.pitch__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26%;
+  height: 26%;
+  border: 4px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.player {
+  position: absolute;
+  bottom: 18%;
+  left: 18%;
+  width: 140px;
+  height: 200px;
+  transform-origin: center bottom;
+  animation: playerDribble 6.5s ease-in-out infinite;
+}
+
+.player__shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(16, 44, 33, 0.55) 0%, rgba(16, 44, 33, 0) 70%);
+  filter: blur(6px);
+  z-index: 1;
+}
+
+.player__body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.player__head {
+  position: relative;
+  width: 78px;
+  height: 82px;
+  background: #f9a8d4;
+  border-radius: 60% 60% 50% 50%;
+  margin-bottom: 10px;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+}
+
+.player__hair {
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 42px;
+  background: linear-gradient(90deg, #0f172a 0%, #1f2937 100%);
+  border-radius: 60% 60% 28% 28%;
+  box-shadow: 0 6px 0 rgba(15, 23, 42, 0.4);
+}
+
+.player__face {
+  position: absolute;
+  inset: 24px 12px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player__eye {
+  width: 10px;
+  height: 14px;
+  background: #111827;
+  border-radius: 50%;
+  animation: blink 5.5s infinite;
+}
+
+.player__smile {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 28px;
+  height: 16px;
+  border-bottom: 4px solid #db2777;
+  border-radius: 0 0 50% 50%;
+  transform: translateX(-50%);
+}
+
+.player__torso {
+  width: 94px;
+  height: 102px;
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #facc15;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 2px;
+  box-shadow: inset 0 -10px 0 rgba(30, 64, 175, 0.4);
+}
+
+.player__arm {
+  position: absolute;
+  top: 92px;
+  width: 24px;
+  height: 74px;
+  background: linear-gradient(180deg, #f9a8d4 0%, #f472b6 100%);
+  border-radius: 30px;
+  transform-origin: top center;
+  animation: armSwing 1s ease-in-out infinite;
+}
+
+.player__arm--left {
+  left: 12px;
+}
+
+.player__arm--right {
+  right: 12px;
+  animation-delay: 0.5s;
+}
+
+.player__shorts {
+  position: absolute;
+  bottom: 58px;
+  width: 94px;
+  height: 46px;
+  background: #0f172a;
+  border-radius: 20px 20px 12px 12px;
+  box-shadow: inset 0 -8px 0 rgba(148, 163, 184, 0.3);
+}
+
+.player__leg {
+  position: absolute;
+  bottom: 18px;
+  width: 26px;
+  height: 82px;
+  background: linear-gradient(180deg, #f9a8d4 0%, #f472b6 80%);
+  border-radius: 30px;
+  transform-origin: top center;
+  animation: legRun 1s ease-in-out infinite;
+}
+
+.player__leg--left {
+  left: 26px;
+}
+
+.player__leg--right {
+  right: 26px;
+  animation-delay: 0.5s;
+}
+
+.ball {
+  position: absolute;
+  bottom: 10px;
+  left: 90px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5f5 65%);
+  box-shadow: inset -6px -6px 0 rgba(15, 23, 42, 0.35);
+  animation: ballRoll 1s linear infinite, ballTravel 6.5s ease-in-out infinite;
+  transform-origin: center;
+  z-index: 3;
+}
+
+.ball__pattern {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.8) 0%, transparent 68%);
+  transform: translate(-50%, -50%) rotate(20deg);
+  mix-blend-mode: multiply;
+}
+
+.camera-frame {
+  position: absolute;
+  inset: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.24);
+  border-radius: 24px;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.2);
+  animation: frameGlow 4s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes cloudsDrift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(4%);
+  }
+}
+
+@keyframes crowdWave {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes flagFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -4px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(-50%, 4px) rotate(2deg);
+  }
+}
+
+@keyframes playerDribble {
+  0% {
+    transform: translate(0, 0) scale(0.98);
+  }
+  25% {
+    transform: translate(120px, -6px) scale(1.02);
+  }
+  50% {
+    transform: translate(220px, 0) scale(1);
+  }
+  75% {
+    transform: translate(120px, -4px) scale(1.02);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.98);
+  }
+}
+
+@keyframes armSwing {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-26deg);
+  }
+}
+
+@keyframes legRun {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  48%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes ballRoll {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ballTravel {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(78px, -12px);
+  }
+  50% {
+    transform: translate(128px, 0);
+  }
+  75% {
+    transform: translate(72px, -10px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes frameGlow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.2), 0 0 0 0 rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.2), 0 0 30px 0 rgba(59, 130, 246, 0.24);
+  }
+}
